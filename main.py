@@ -1,41 +1,47 @@
-# Copyright (c) 2025 devgagan : https://github.com/devgaganin.  
-# Licensed under the GNU General Public License v3.0.  
-# See LICENSE file in the repository root for full license text.
+
+# Copyright (c) 2025 devgagan : https://github.com/devgaganin.
+# Licensed under the GNU General Public License v3.0.
 
 import asyncio
-from shared_client import start_client
 import importlib
 import os
-import sys
+
+from shared_client import start_client, stop_client
+
 
 async def load_and_run_plugins():
     await start_client()
+
     plugin_dir = "plugins"
-    plugins = [f[:-3] for f in os.listdir(plugin_dir) if f.endswith(".py") and f != "__init__.py"]
+    plugins = sorted(
+        f[:-3]
+        for f in os.listdir(plugin_dir)
+        if f.endswith(".py") and f != "__init__.py"
+    )
 
     for plugin in plugins:
-        module = importlib.import_module(f"plugins.{plugin}")
-        if hasattr(module, f"run_{plugin}_plugin"):
-            print(f"Running {plugin} plugin...")
-            await getattr(module, f"run_{plugin}_plugin")()  
+        importlib.import_module(f"plugins.{plugin}")
+        print(f"Loaded {plugin} plugin...")
+
 
 async def main():
-    await load_and_run_plugins()
-    while True:
-        await asyncio.sleep(1)  
+    try:
+        await load_and_run_plugins()
+        print("All plugins loaded successfully.")
+
+        while True:
+            await asyncio.sleep(1)
+
+    finally:
+        print("Shutting down clients...")
+        await stop_client()
+        print("All clients stopped.")
+
 
 if __name__ == "__main__":
-    loop = asyncio.get_event_loop()
-    print("Starting clients ...")
     try:
-        loop.run_until_complete(main())
+        asyncio.run(main())
     except KeyboardInterrupt:
-        print("Shutting down...")
+        print("Bot stopped by user.")
     except Exception as e:
-        print(e)
-        sys.exit(1)
-    finally:
-        try:
-            loop.close()
-        except Exception:
-            pass
+        print(f"Bot startup/runtime error: {e}")

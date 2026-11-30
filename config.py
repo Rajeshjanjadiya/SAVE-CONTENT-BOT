@@ -27,7 +27,7 @@ MONGO_DB     = os.getenv("MONGO_DB", "mongodb+srv://Rajeshkumaryadav9414:Raosaha
 DB_NAME      = os.getenv("DB_NAME", "RAO_RAJESH")
 
 # ─── OWNER / CONTROL SETTINGS ───────────────────────────────────────────────────
-OWNER_ID     = list(map(int, os.getenv("5999785669", "").split()))  # space-separated list
+OWNER_ID     = list(map(int, os.getenv("OWNER_ID", "5999785669", "").split()))  # space-separated list
 STRING       = os.getenv("STRING", None)  # optional session string
 LOG_GROUP    = int(os.getenv("LOG_GROUP", "0"))
 FORCE_SUB    = int(os.getenv("FORCE_SUB", "0"))

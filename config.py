@@ -20,7 +20,9 @@ YTUB_COOKIES = """
 """
 
 # ─── BOT / DATABASE CONFIG ──────────────────────────────────────────────────────
-API_ID       = os.getenv("API_ID", "31576348")
+API_ID       = int(os.getenv("API_ID", "31576348"))
+
+OWNER_ID     = list(map(int, os.getenv("OWNER_ID", "5999785669").split()))
 API_HASH     = os.getenv("API_HASH", "b036c1a134fcbf3f5b3cc2f9af2415ac")
 BOT_TOKEN    = os.getenv("BOT_TOKEN", "9112351753:AAH_hVG5TS5pk1wRKvLONbS9GNCfOwzzEbg")
 MONGO_DB     = os.getenv("MONGO_DB", "mongodb+srv://Rajeshkumaryadav9414:Raosahab9414@atlascluster.qvlner6.mongodb.net/")
